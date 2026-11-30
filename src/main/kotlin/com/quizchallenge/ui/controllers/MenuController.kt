@@ -40,20 +40,17 @@ class MenuController {
         cbCategoria.items.addAll("Cultura general", "Esports", "Geografia")
     }
 
-
-    @FXML
-    fun handleIniciarPartida() {
-        val nom = txtNomJugador.text
-        val categoria = cbCategoria.value
-        println("Usuari: $nom | Categoria triada: $categoria")
-        // Aquí Manel connectarà la càrrega de la partida amb les dades del jugador i la categoria triada desde el backend
-    }
-
-
     @FXML
     fun handleVeureRanking() {
         val stage = btnRanking.scene.window as Stage
         val fxmlLoader = FXMLLoader(javaClass.getResource("/views/ranking.fxml"))
+        stage.scene = Scene(fxmlLoader.load(), 1920.0, 1080.0)
+    }
+    
+    @FXML
+    fun handleIniciarPartida() {
+        val stage = btnIniciar.scene.window as Stage
+        val fxmlLoader = FXMLLoader(javaClass.getResource("/views/game.fxml"))
         stage.scene = Scene(fxmlLoader.load(), 1920.0, 1080.0)
     }
 }
